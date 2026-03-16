@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>2026 Season — F1 Icons</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap');
+  :root {
+    --black: #080808; --dark: #111111; --card: #161616; --border: #222222;
+    --text: #f0f0f0; --muted: #777777;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Montserrat',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;}
+  ::selection{background:var(--accent);color:#fff;}
+  ::-webkit-scrollbar{width:3px;}
+  ::-webkit-scrollbar-track{background:var(--black);}
+  ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+    opacity:.35;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 52px;
+    background:rgba(8,8,8,.88);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    transition:padding .3s;
+  }
+  .nav-logo{font-size:11px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:var(--accent);}
+  .nav-logo span{color:var(--text);}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{
+    font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;transition:color .2s;padding:4px 0;
+    border-bottom:1px solid transparent;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--text);border-bottom-color:var(--accent);}
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes lineFloat{0%,100%{opacity:.15}50%{opacity:.5}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+  @keyframes counterUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .a1{animation:fadeUp .7s ease .1s both;}
+  .a2{animation:fadeUp .7s ease .25s both;}
+  .a3{animation:fadeUp .7s ease .4s both;}
+  .a4{animation:fadeUp .7s ease .55s both;}
+  .a5{animation:fadeUp .7s ease .7s both;}
+  /* SCROLL REVEAL */
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  /* SECTIONS */
+  section{padding:100px 52px;}
+  @media(max-width:900px){
+    nav{padding:14px 20px;}
+    .nav-links{gap:16px;}
+    section{padding:80px 20px;}
+  }
+  @media(max-width:600px){
+    .nav-links{display:none;}
+  }
+
+  :root{ --accent:#F59E0B; --accent-glow:rgba(245,158,11,.12); }
+  #season-hero{
+    padding:140px 52px 60px;position:relative;overflow:hidden;
+    border-bottom:1px solid var(--border);
+  }
+  .live-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent-glow);border:1px solid rgba(245,158,11,.3);
+    padding:6px 14px;border-radius:2px;
+    font-size:8px;font-weight:700;letter-spacing:3px;color:var(--accent);
+    text-transform:uppercase;margin-bottom:20px;
+  }
+  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1.5s ease-in-out infinite;}
+  .page-title{font-size:clamp(48px,9vw,110px);font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-3px;margin-bottom:12px;}
+  .page-sub{font-size:10px;font-weight:600;letter-spacing:4px;color:var(--muted);text-transform:uppercase;}
+  /* FILTER */
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;padding:32px 52px;border-bottom:1px solid var(--border);}
+  .fbtn{padding:9px 20px;font-family:'Montserrat',sans-serif;font-size:8px;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:transparent;border:1px solid var(--border);border-radius:2px;color:var(--muted);cursor:pointer;transition:all .2s;}
+  .fbtn.on,.fbtn:hover{border-color:var(--accent);color:var(--accent);}
+  /* RACES */
+  #races-wrap{padding:0 52px 60px;margin-top:32px;}
+  .race-list{display:flex;flex-direction:column;gap:2px;}
+  .race{
+    display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:24px;
+    background:var(--card);padding:20px 28px;border-radius:2px;
+    border-left:3px solid transparent;transition:all .25s;
+  }
+  .race:hover{background:#1a1a1a;border-left-color:var(--accent);}
+  .race.done{border-left-color:var(--border);opacity:.72;}
+  .race.now{border-left-color:var(--accent);background:rgba(245,158,11,.04);}
+  .r-round{font-size:8px;font-weight:700;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+  .r-round span{display:block;font-size:30px;font-weight:900;letter-spacing:-1px;color:var(--text);line-height:1;margin-top:2px;}
+  .r-info{display:flex;flex-direction:column;gap:3px;}
+  .r-name{font-size:15px;font-weight:700;letter-spacing:-.3px;}
+  .r-circuit{font-size:10px;font-weight:500;color:var(--muted);}
+  .r-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:3px;}
+  .r-date{font-size:8px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
+  .sprint-tag{font-size:7px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:rgba(245,158,11,.12);color:var(--accent);padding:2px 7px;border-radius:1px;border:1px solid rgba(245,158,11,.25);}
+  .r-result{text-align:right;min-width:120px;}
+  .r-winner{font-size:12px;font-weight:700;}
+  .r-winner-lbl{font-size:7px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;}
+  .r-time{font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;}
+  .tag-upcoming{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:4px 10px;border-radius:1px;}
+  .tag-live{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:4px 10px;border-radius:1px;animation:blink 2s ease-in-out infinite;}
+  /* STANDINGS */
+  #standings{padding:60px 52px;background:var(--dark);}
+  .sec-eyebrow{font-size:9px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:12px;}
+  .sec-eyebrow::after{content:'';flex:1;height:1px;background:var(--border);}
+  .sec-title{font-size:clamp(32px,5vw,60px);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-2px;margin-bottom:40px;}
+  .sec-title span{opacity:.12;}
+  .standings-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+  .sc{background:var(--card);padding:32px 36px;border-radius:2px;}
+  .sc-head{font-size:8px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:24px;}
+  .se{display:flex;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid var(--border);}
+  .se:last-child{border-bottom:none;}
+  .se-pos{font-size:22px;font-weight:900;width:32px;opacity:.35;}
+  .se-pos.top{opacity:1;color:var(--accent);}
+  .se-name{font-size:12px;font-weight:700;flex:1;}
+  .se-team{font-size:9px;color:var(--muted);font-weight:600;}
+  .se-pts{font-size:16px;font-weight:900;}
+  footer{padding:40px 52px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .foot-logo{font-size:10px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:var(--accent);}
+  .foot-logo span{color:var(--muted);}
+  .foot-note{font-size:9px;color:var(--muted);letter-spacing:2px;}
+  .back-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;background:transparent;border:1px solid var(--border);border-radius:2px;color:var(--muted);font-size:8px;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-decoration:none;transition:all .2s;}
+  .back-btn:hover{border-color:var(--accent);color:var(--accent);}
+  @media(max-width:900px){
+    #season-hero{padding:120px 20px 40px;}
+    .filter-row{padding:20px;}
+    #races-wrap{padding:0 20px 40px;}
+    .race{grid-template-columns:56px 1fr auto;gap:14px;padding:14px 16px;}
+    .standings-grid{grid-template-columns:1fr;}
+    #standings{padding:40px 20px;}
+  }
+  @media(max-width:500px){
+    .r-result{display:none;}
+    .race{grid-template-columns:56px 1fr;}
+  /* PAGE TRANSITION */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pageOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-16px); }
+}
+body {
+  animation: pageIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body.leaving {
+  animation: pageOut 0.3s ease forwards;
+  pointer-events: none;
+}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">F1<span> Icons</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="hamilton.html">Hamilton</a></li>
+    <li><a href="verstappen.html">Verstappen</a></li>
+    <li><a href="season.html" class="active">Season</a></li>
+  </ul>
+</nav>
+
+<div id="season-hero">
+  <div class="live-badge a1"><div class="live-dot"></div> Live Season</div>
+  <h1 class="page-title a2">2026<br>Season</h1>
+  <p class="page-sub a3">Formula One World Championship · 22 Rounds</p>
+</div>
+
+<div class="filter-row">
+  <button class="fbtn on" onclick="filter('all',this)">All Races</button>
+  <button class="fbtn" onclick="filter('done',this)">Completed</button>
+  <button class="fbtn" onclick="filter('upcoming',this)">Upcoming</button>
+</div>
+
+<div id="races-wrap">
+  <div class="race-list" id="race-list"></div>
+</div>
+
+<section id="standings" class="reveal">
+  <div class="sec-eyebrow">After Round 2</div>
+  <h2 class="sec-title">Standings <span>2026</span></h2>
+  <div class="standings-grid">
+    <div class="sc">
+      <div class="sc-head">🏎 Drivers Championship</div>
+      <div class="se"><div class="se-pos top">1</div><div><div class="se-name">Kimi Antonelli</div><div class="se-team">Mercedes</div></div><div class="se-pts" style="color:var(--accent)">43</div></div>
+      <div class="se"><div class="se-pos top">2</div><div><div class="se-name">George Russell</div><div class="se-team">Mercedes</div></div><div class="se-pts">36</div></div>
+      <div class="se"><div class="se-pos top">3</div><div><div class="se-name">Charles Leclerc</div><div class="se-team">Ferrari</div></div><div class="se-pts">28</div></div>
+      <div class="se"><div class="se-pos">4</div><div><div class="se-name">Lewis Hamilton</div><div class="se-team">Ferrari</div></div><div class="se-pts" style="color:#E8002D">22</div></div>
+      <div class="se"><div class="se-pos">5</div><div><div class="se-name">Max Verstappen</div><div class="se-team">Red Bull</div></div><div class="se-pts" style="color:#3B82F6">18</div></div>
+      <div class="se"><div class="se-pos">6</div><div><div class="se-name">Oscar Piastri</div><div class="se-team">McLaren</div></div><div class="se-pts">15</div></div>
+    </div>
+    <div class="sc">
+      <div class="sc-head">🏗 Constructors Championship</div>
+      <div class="se"><div class="se-pos top">1</div><div><div class="se-name">Mercedes-AMG</div><div class="se-team">Mercedes PU</div></div><div class="se-pts" style="color:var(--accent)">79</div></div>
+      <div class="se"><div class="se-pos top">2</div><div><div class="se-name">Scuderia Ferrari</div><div class="se-team">Ferrari PU</div></div><div class="se-pts">50</div></div>
+      <div class="se"><div class="se-pos top">3</div><div><div class="se-name">McLaren</div><div class="se-team">Mercedes PU</div></div><div class="se-pts">28</div></div>
+      <div class="se"><div class="se-pos">4</div><div><div class="se-name">Red Bull Racing</div><div class="se-team">Ford PU</div></div><div class="se-pts" style="color:#3B82F6">18</div></div>
+      <div class="se"><div class="se-pos">5</div><div><div class="se-name">Aston Martin</div><div class="se-team">Honda PU</div></div><div class="se-pts">12</div></div>
+      <div class="se"><div class="se-pos">6</div><div><div class="se-name">Audi F1</div><div class="se-team">Audi PU</div></div><div class="se-pts">5</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">F1<span> Icons · 2026</span></div>
+  <a href="index.html" class="back-btn">← Back to Home</a>
+  <div class="foot-note">Updated after R2 · Chinese GP · Antonelli wins</div>
+</footer>
+<!-- VIDEOS SECTION -->
+<section id="videos" style="padding:80px 52px;background:var(--black);">
+  <div class="sec-eyebrow">2026 Season</div>
+  <h2 class="sec-title">Race <span>Highlights</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+
+    <!-- Round 1 — Big card spanning 2 cols -->
+    <a href="https://youtu.be/lL_d84cN1UY?si=V0Aeb2WzluA-jdeK" target="_blank" style="text-decoration:none;display:block;grid-column:span 2;position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--border);transition:transform .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='var(--border)'">
+      <img src="ausf1.jpg" alt="R1" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:brightness(.8);transition:filter .3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(.8)'"/>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+        <div style="width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;backdrop-filter:blur(4px);">▶</div>
+      </div>
+      <div style="position:absolute;top:16px;left:16px;background:var(--accent);color:#000;font-size:8px;font-weight:900;letter-spacing:3px;text-transform:uppercase;padding:4px 10px;border-radius:1px;font-family:'Montserrat',sans-serif;">Round 1 · Feature</div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:20px 20px;background:linear-gradient(to top,rgba(0,0,0,.95),transparent);">
+        <div style="font-size:14px;font-weight:700;color:#fff;font-family:'Montserrat',sans-serif;">Australian GP 2026 — Full Race Highlights</div>
+        <div style="font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px;font-family:'Montserrat',sans-serif;">Winner: George Russell · Melbourne</div>
+      </div>
+    </a>
+
+    <a href="https://youtu.be/t8HpVlineX4?si=dopI3vlKA5cQg2QE" target="_blank" style="text-decoration:none;display:block;position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--border);transition:transform .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='var(--border)'">
+      <img src="chif1.jpg" alt="R2" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:brightness(.8);transition:filter .3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(.8)'"/>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.65);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;backdrop-filter:blur(4px);">▶</div>
+      </div>
+      <div style="position:absolute;top:12px;left:12px;background:var(--accent);color:#000;font-size:7px;font-weight:900;letter-spacing:3px;text-transform:uppercase;padding:3px 8px;border-radius:1px;font-family:'Montserrat',sans-serif;">Round 2</div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(to top,rgba(0,0,0,.9),transparent);">
+        <div style="font-size:11px;font-weight:700;color:#fff;font-family:'Montserrat',sans-serif;">Chinese GP 2026 — Race Highlights</div>
+        <div style="font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:3px;font-family:'Montserrat',sans-serif;">Winner: Kimi Antonelli</div>
+      </div>
+    </a>
+
+    <a href="https://youtu.be/ynRZQ9EBfRI?si=Pun2WKiNHJwKkTWD" target="_blank" style="text-decoration:none;display:block;position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--border);transition:transform .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='var(--border)'">
+      <img src="chisp.jpg" alt="V3" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:brightness(.8);transition:filter .3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(.8)'"/>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.65);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;backdrop-filter:blur(4px);">▶</div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(to top,rgba(0,0,0,.9),transparent);">
+        <div style="font-size:11px;font-weight:700;color:#fff;font-family:'Montserrat',sans-serif;">Sprint Highlights | 2026 Chinese Grand Prix</div>
+        <div style="font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:3px;font-family:'Montserrat',sans-serif;">Pre-Season</div>
+      </div>
+    </a>
+
+    <!-- <a href="https://www.youtube.com/watch?v=VIDEO_ID_4" target="_blank" style="text-decoration:none;display:block;position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--border);transition:transform .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='var(--border)'">
+      <img src="https://img.youtube.com/vi/VIDEO_ID_4/maxresdefault.jpg" alt="V4" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:brightness(.8);transition:filter .3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(.8)'"/>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.65);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;backdrop-filter:blur(4px);">▶</div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(to top,rgba(0,0,0,.9),transparent);">
+        <div style="font-size:11px;font-weight:700;color:#fff;font-family:'Montserrat',sans-serif;">2026 F1 Regulations Explained</div>
+        <div style="font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:3px;font-family:'Montserrat',sans-serif;">Technical Deep Dive</div>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=VIDEO_ID_5" target="_blank" style="text-decoration:none;display:block;position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--border);transition:transform .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='var(--border)'">
+      <img src="https://img.youtube.com/vi/VIDEO_ID_5/maxresdefault.jpg" alt="V5" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:brightness(.8);transition:filter .3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(.8)'"/>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.65);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;backdrop-filter:blur(4px);">▶</div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(to top,rgba(0,0,0,.9),transparent);">
+        <div style="font-size:11px;font-weight:700;color:#fff;font-family:'Montserrat',sans-serif;">Pre-Season Testing — Best Moments</div>
+        <div style="font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:3px;font-family:'Montserrat',sans-serif;">Bahrain 2026</div>
+      </div>
+    </a> -->
+
+  </div>
+</section>
+<script>
+const RACES = [
+  {r:1,name:"Australian Grand Prix",circuit:"Albert Park Circuit, Melbourne",date:"Mar 6–8, 2026",status:"done",winner:"George Russell",time:"1:23:06.801",sprint:false},
+  {r:2,name:"Chinese Grand Prix",circuit:"Shanghai International Circuit",date:"Mar 13–15, 2026",status:"done",winner:"Kimi Antonelli",time:"1:24:32.412",sprint:true},
+  {r:3,name:"Japanese Grand Prix",circuit:"Suzuka Circuit",date:"Mar 27–29, 2026",status:"upcoming",sprint:false},
+  {r:4,name:"Miami Grand Prix",circuit:"Miami International Autodrome",date:"May 1–3, 2026",status:"upcoming",sprint:true},
+  {r:5,name:"Canadian Grand Prix",circuit:"Circuit Gilles Villeneuve, Montréal",date:"May 22–24, 2026",status:"upcoming",sprint:true},
+  {r:6,name:"Monaco Grand Prix",circuit:"Circuit de Monaco",date:"Jun 5–7, 2026",status:"upcoming",sprint:false},
+  {r:7,name:"Spanish Grand Prix",circuit:"Circuit de Barcelona-Catalunya",date:"Jun 12–14, 2026",status:"upcoming",sprint:false},
+  {r:8,name:"Austrian Grand Prix",circuit:"Red Bull Ring, Spielberg",date:"Jun 26–28, 2026",status:"upcoming",sprint:false},
+  {r:9,name:"British Grand Prix",circuit:"Silverstone Circuit",date:"Jul 3–5, 2026",status:"upcoming",sprint:true},
+  {r:10,name:"Belgian Grand Prix",circuit:"Circuit de Spa-Francorchamps",date:"Jul 17–19, 2026",status:"upcoming",sprint:false},
+  {r:11,name:"Hungarian Grand Prix",circuit:"Hungaroring, Budapest",date:"Jul 24–26, 2026",status:"upcoming",sprint:false},
+  {r:12,name:"Dutch Grand Prix",circuit:"Circuit Zandvoort — Final Edition",date:"Aug 21–23, 2026",status:"upcoming",sprint:true},
+  {r:13,name:"Italian Grand Prix",circuit:"Autodromo Nazionale Monza",date:"Sep 4–6, 2026",status:"upcoming",sprint:false},
+  {r:14,name:"Madrid Grand Prix",circuit:"IFEMA Street Circuit — Debut",date:"Sep 11–13, 2026",status:"upcoming",sprint:false},
+  {r:15,name:"Azerbaijan Grand Prix",circuit:"Baku City Circuit",date:"Sep 25–26, 2026",status:"upcoming",sprint:false},
+  {r:16,name:"Singapore Grand Prix",circuit:"Marina Bay Street Circuit",date:"Oct 9–11, 2026",status:"upcoming",sprint:true},
+  {r:17,name:"United States Grand Prix",circuit:"Circuit of the Americas, Austin",date:"Oct 23–25, 2026",status:"upcoming",sprint:false},
+  {r:18,name:"Mexico City Grand Prix",circuit:"Autodromo Hermanos Rodriguez",date:"Oct 30–Nov 1, 2026",status:"upcoming",sprint:false},
+  {r:19,name:"São Paulo Grand Prix",circuit:"Autodromo Jose Carlos Pace",date:"Nov 6–8, 2026",status:"upcoming",sprint:false},
+  {r:20,name:"Las Vegas Grand Prix",circuit:"Las Vegas Strip Circuit — Night Race",date:"Nov 19–21, 2026",status:"upcoming",sprint:false},
+  {r:21,name:"Qatar Grand Prix",circuit:"Lusail International Circuit",date:"Nov 27–29, 2026",status:"upcoming",sprint:false},
+  {r:22,name:"Abu Dhabi Grand Prix",circuit:"Yas Marina Circuit — Season Finale",date:"Dec 4–6, 2026",status:"upcoming",sprint:false},
+];
+
+function render(f){
+  const list = document.getElementById('race-list');
+  const src = f==='done' ? RACES.filter(r=>r.status==='done')
+            : f==='upcoming' ? RACES.filter(r=>r.status!=='done')
+            : RACES;
+  list.innerHTML = src.map((race,i)=>`
+    <div class="race ${race.status==='done'?'done':''}" style="animation:fadeUp .4s ease ${i*.04}s both">
+      <div class="r-round">R<span>${String(race.r).padStart(2,'0')}</span></div>
+      <div class="r-info">
+        <div class="r-name">${race.name}</div>
+        <div class="r-circuit">${race.circuit}</div>
+        <div class="r-meta">
+          <div class="r-date">${race.date}</div>
+          ${race.sprint?'<div class="sprint-tag">Sprint</div>':''}
+        </div>
+      </div>
+      <div class="r-result">
+        ${race.status==='done'
+          ? `<div class="r-winner-lbl">Winner</div><div class="r-winner">${race.winner}</div><div class="r-time">${race.time}</div>`
+          : `<div class="tag-upcoming">Upcoming</div>`
+        }
+      </div>
+    </div>`).join('');
+}
+
+function filter(f,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render(f);
+}
+
+render('all');
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.padding=window.scrollY>50?'13px 52px':'20px 52px';
+});
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+// Page transition on link click
+document.querySelectorAll('a[href]').forEach(link => {
+  const href = link.getAttribute('href');
+  if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto')) return;
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    document.body.classList.add('leaving');
+    setTimeout(() => window.location.href = href, 320);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>F1 Icons — Home</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap');
+  :root {
+    --black: #080808; --dark: #111111; --card: #161616; --border: #222222;
+    --text: #f0f0f0; --muted: #777777;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Montserrat',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;}
+  ::selection{background:var(--accent);color:#fff;}
+  ::-webkit-scrollbar{width:3px;}
+  ::-webkit-scrollbar-track{background:var(--black);}
+  ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+    opacity:.35;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 52px;
+    background:rgba(8,8,8,.88);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    transition:padding .3s;
+  }
+  .nav-logo{font-size:11px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:var(--accent);}
+  .nav-logo span{color:var(--text);}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{
+    font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;transition:color .2s;padding:4px 0;
+    border-bottom:1px solid transparent;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--text);border-bottom-color:var(--accent);}
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes lineFloat{0%,100%{opacity:.15}50%{opacity:.5}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+  @keyframes counterUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .a1{animation:fadeUp .7s ease .1s both;}
+  .a2{animation:fadeUp .7s ease .25s both;}
+  .a3{animation:fadeUp .7s ease .4s both;}
+  .a4{animation:fadeUp .7s ease .55s both;}
+  .a5{animation:fadeUp .7s ease .7s both;}
+  /* SCROLL REVEAL */
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  /* SECTIONS */
+  section{padding:100px 52px;}
+  @media(max-width:900px){
+    nav{padding:14px 20px;}
+    .nav-links{gap:16px;}
+    section{padding:80px 20px;}
+  }
+  @media(max-width:600px){
+    .nav-links{display:none;}
+  }
+
+  :root{ --accent:#E8002D; }
+  /* BG LINES */
+  .bg-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+  .bg-line{position:absolute;width:1px;height:100%;background:linear-gradient(to bottom,transparent,var(--border),transparent);}
+  .bg-line:nth-child(1){left:20%;animation:lineFloat 5s ease-in-out infinite;}
+  .bg-line:nth-child(2){left:40%;animation:lineFloat 5s ease-in-out 1s infinite;}
+  .bg-line:nth-child(3){left:60%;animation:lineFloat 5s ease-in-out 2s infinite;}
+  .bg-line:nth-child(4){left:80%;animation:lineFloat 5s ease-in-out .5s infinite;}
+  /* HERO */
+  #hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    padding:120px 52px 80px;position:relative;overflow:hidden;
+  }
+  .eyebrow{
+    font-size:9px;font-weight:700;letter-spacing:6px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:20px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before,.eyebrow::after{content:'';width:36px;height:1px;background:var(--accent);opacity:.5;}
+  .hero-title{
+    font-size:clamp(54px,10vw,128px);font-weight:900;line-height:.88;
+    text-align:center;letter-spacing:-3px;text-transform:uppercase;margin-bottom:16px;
+  }
+  .hero-title .amp{
+    display:inline-block;color:var(--accent);
+    animation:blink 3s ease-in-out infinite;
+  }
+  .hero-sub{
+    font-size:10px;font-weight:600;letter-spacing:4px;color:var(--muted);
+    text-transform:uppercase;margin-bottom:80px;
+  }
+  /* CARDS */
+  .cards{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:16px;width:100%;max-width:1000px;
+  }
+  .card{
+    position:relative;overflow:hidden;border-radius:3px;cursor:pointer;
+    border:1px solid var(--border);transition:transform .35s,border-color .35s,box-shadow .35s;
+    aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:28px 24px;text-decoration:none;background:var(--card);
+  }
+  .card:hover{transform:translateY(-8px);}
+  .card.c-ham{--cc:#E8002D;}
+  .card.c-ver{--cc:#3B82F6;}
+  .card.c-sea{--cc:#F59E0B;}
+  .card:hover{border-color:var(--cc);box-shadow:0 24px 64px color-mix(in srgb,var(--cc) 20%,transparent);}
+  .card-glow{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 110%,color-mix(in srgb,var(--cc) 35%,transparent) 0%,transparent 65%);
+    transition:opacity .35s;opacity:.6;
+  }
+  .card:hover .card-glow{opacity:1;}
+  .card-num{
+    position:absolute;top:12px;right:18px;
+    font-size:90px;font-weight:900;line-height:1;letter-spacing:-4px;
+    color:var(--cc);opacity:.06;transition:opacity .3s;pointer-events:none;
+  }
+  .card:hover .card-num{opacity:.13;}
+  .card-tag{font-size:8px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;position:relative;}
+  .card-name{font-size:clamp(24px,3vw,36px);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-1px;color:var(--cc);position:relative;}
+  .card-sub{font-size:9px;font-weight:600;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:8px;position:relative;}
+  .card-arrow{
+    position:absolute;bottom:22px;right:22px;
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--cc);
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;color:var(--cc);transition:transform .25s;
+  }
+  .card:hover .card-arrow{transform:translate(3px,-3px);}
+  /* FOOTER */
+  footer{padding:40px 52px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .foot-logo{font-size:10px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:var(--accent);}
+  .foot-logo span{color:var(--muted);}
+  .foot-note{font-size:9px;color:var(--muted);letter-spacing:2px;}
+  @media(max-width:700px){
+    .cards{grid-template-columns:1fr;max-width:360px;}
+    .card{aspect-ratio:5/2;}
+  /* PAGE TRANSITION */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pageOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-16px); }
+}
+body {
+  animation: pageIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body.leaving {
+  animation: pageOut 0.3s ease forwards;
+  pointer-events: none;
+}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">F1<span> Icons</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="hamilton.html">Hamilton</a></li>
+    <li><a href="verstappen.html">Verstappen</a></li>
+    <li><a href="season.html">Season</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="bg-lines">
+    <div class="bg-line"></div><div class="bg-line"></div>
+    <div class="bg-line"></div><div class="bg-line"></div>
+  </div>
+  <p class="eyebrow a1">Formula One · 2026 Season</p>
+  <h1 class="hero-title a2">
+    The<br>Icons<br><span class="amp">&</span><br>Season
+  </h1>
+  <p class="hero-sub a3">Explore the legends. Follow every race.</p>
+
+  <div class="cards a4">
+    <a href="hamilton.html" class="card c-ham">
+      <div class="card-glow"></div>
+      <div class="card-num">44</div>
+      <div class="card-tag">Driver Profile</div>
+      <div class="card-name">Lewis<br>Hamilton</div>
+      <div class="card-sub">Ferrari · #44 · 7× Champion</div>
+      <div class="card-arrow">↗</div>
+    </a>
+    <a href="verstappen.html" class="card c-ver">
+      <div class="card-glow"></div>
+      <div class="card-num">3</div>
+      <div class="card-tag">Driver Profile</div>
+      <div class="card-name">Max<br>Verstappen</div>
+      <div class="card-sub">Red Bull · #3 · 4× Champion</div>
+      <div class="card-arrow" style="border-color:#3B82F6;color:#3B82F6;">↗</div>
+    </a>
+    <a href="season.html" class="card c-sea">
+      <div class="card-glow"></div>
+      <div class="card-num">26</div>
+      <div class="card-tag">Current Season</div>
+      <div class="card-name">F1<br>2026</div>
+      <div class="card-sub" style="color:#F59E0B;">● Live — Race Calendar</div>
+      <div class="card-arrow" style="border-color:#F59E0B;color:#F59E0B;">↗</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">F1<span> Icons · 2026</span></div>
+  <div class="foot-note">Round 2 Complete · Antonelli leads championship</div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.padding = window.scrollY>50 ? '13px 52px' : '20px 52px';
+});
+// Page transition on link click
+document.querySelectorAll('a[href]').forEach(link => {
+  const href = link.getAttribute('href');
+  if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto')) return;
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    document.body.classList.add('leaving');
+    setTimeout(() => window.location.href = href, 320);
+  });
+});
+</script>
+</body>
+</html>
